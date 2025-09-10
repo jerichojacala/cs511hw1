@@ -34,7 +34,8 @@ example {a b : ℚ} (h1 : a - 3 = 2 * b) : a ^ 2 - a + 3 = 4 * b ^ 2 + 10 * b + 
 -- problem 1 (1.3.11)
 example {a b c : ℚ} (h1 : a + 2 * b + 3 * c = 7) (h2 : b + 2 * c = 3) (h3 : c = 1) : a = 2 :=
   calc
-    a = 7 - (2 * b + 3 * c) := by rw[← h1]; ring
+    a = (a + 2 * b + 3 * c) - (2 * b + 3 * c) := by ring
+    _ = 7 - (2 * b + 3 * c) := by rw[h1]
     _ = 7 - (b + (b + 2 * c) + c) := by ring
     _ = 7 - (b + 3 + c) := by rw [h2]
     _ = 7 - (((b + 2 * c) + 3) - c) := by ring
